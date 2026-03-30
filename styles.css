@@ -1,0 +1,317 @@
+body {
+  background: #1A1A1A;
+  color: #F5F5F5;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* TITULO ELIFASHION - FUCSIA & DORADO */
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900; /* Letra fuerte para que resalten los colores */
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-align: center;
+  display: block;
+  margin: 20px auto;
+  white-space: nowrap;
+  
+  /* ANIMACIÓN DE MOVIMIENTO Y DESVANECIDO */
+  animation: slideFade 3s ease-in-out infinite;
+}
+
+/* Color para "Eli" (Fucsia Fuerte) */
+.brand-title span {
+  color: #D946EF; 
+  text-shadow: 2px 2px 10px rgba(217, 70, 239, 0.3);
+}
+
+/* Color para "Fashion" (Dorado Metálico) */
+.brand-title {
+  color: #D4AF37;
+  text-shadow: 2px 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* EFECTO: Se desliza lateralmente y aparece/desaparece */
+@keyframes slideFade {
+  0% {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(20px);
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+}
+
+/* Línea decorativa bicolor */
+.brand-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #D946EF, #D4AF37);
+  margin: 10px auto 0;
+  border-radius: 10px;
+}
+
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg,#1A1A1A,#2a1a2e);
+  border-bottom: 3px solid #D946EF;
+}
+
+.header p {
+  color: #D4AF37;
+}
+
+/* HERO SECTION - DISEÑO ÚNICO ELIFASHION */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #000; /* Fondo base elegante */
+  border-radius: 20px;
+  margin: 20px;
+  padding: 60px 20px;
+  border: 1px solid rgba(212, 175, 55, 0.2); /* Borde dorado sutil */
+}
+
+/* Efecto de luz interna que se mueve */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.1) 0%, transparent 50%);
+  animation: rotateLight 10s linear infinite;
+  z-index: 0;
+}
+
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+  /* Degradado Fucsia y Dorado */
+  background: linear-gradient(90deg, #D946EF, #D4AF37);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 1s ease-out both;
+}
+
+.hero p {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f5e6cc;
+  position: relative;
+  z-index: 1;
+  opacity: 0.8;
+  animation: fadeInUp 1.2s ease-out 0.3s both;
+}
+
+/* Decoración: línea que crece */
+.hero::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #D946EF, #D4AF37);
+  margin: 15px auto 0;
+  animation: growLine 1.5s ease-out 0.8s forwards;
+}
+
+/* ANIMACIONES */
+@keyframes rotateLight {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes growLine {
+  to { width: 100px; }
+}
+
+
+/* FILTROS DE CATEGORÍA */ 
+#category-filters .btn {
+  margin: 5px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+#category-filters .btn.active,
+#category-filters .btn:hover {
+  background: linear-gradient(135deg, #D946EF, #D4AF37);
+  color: #fff;
+  border: none;
+}
+
+
+/* PRODUCTOS */
+.product-card {
+  background: #2B2B2B;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  animation: fadeIn 0.8s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(217,70,239,0.4);
+}
+
+.product-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.1);
+}
+
+.product-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.product-info p {
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+/* COLORES */
+.color-circle {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  margin: 6px;
+  border: 2px solid #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.color-circle:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.color-circle.active {
+  border: 3px solid #D4AF37;
+  transform: scale(1.2);
+}
+
+
+
+/* CONTENEDOR IMAGEN MODAL */
+.modal-img-container {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* ZOOM SUAVE */
+.modal-img-container img {
+  transition: transform 0.4s ease;
+}
+
+.modal-img-container:hover img {
+  transform: scale(1.2);
+}
+
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+
+
+/* SLIDER PROMOCIONES */
+.promo-slider {
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.slider-track {
+  display: flex;
+  gap: 3px;
+  animation: scrollSlider 10s linear infinite;
+}
+
+.slider-track img {
+  height: 220px;
+  width: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(212,175,55,0.3);
+  transition: transform 0.4s ease;
+}
+
+.slider-track img:hover {
+  transform: scale(1.1);
+}
+
+/* ANIMACIÓN INFINITA */
+@keyframes scrollSlider {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-250%);
+  }
+}
+
+
+/* ETIQUETA OFERTA */
+.offer-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #D946EF, #D4AF37);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  z-index: 2;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
